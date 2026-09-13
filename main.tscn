@@ -1,0 +1,34 @@
+[gd_scene load_steps=8 format=3 uid="uid://chii3wqmyv31h"]
+
+[ext_resource type="PackedScene" uid="uid://1kbg5m7fe82k" path="res://scenes/basic_platform.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://57y17gicxubb" path="res://scenes/player.tscn" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://c87gqedqpc28k" path="res://scripts/camera.gd" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://xvinkndsoatf" path="res://scenes/spring_platform.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://3mp4btt65j8e" path="res://scenes/fragile_platform.tscn" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://cd33tbf13t1vd" path="res://scenes/moving_platform.tscn" id="6_7mycd"]
+[ext_resource type="PackedScene" uid="uid://vnilnta18ho3" path="res://scenes/spikes_platform.tscn" id="7_272bh"]
+
+[node name="Main" type="Node2D"]
+
+[node name="BasicPlatform" parent="." instance=ExtResource("1_ig7tw")]
+position = Vector2(55, 231)
+
+[node name="Player" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(54, 177)
+
+[node name="Camera2D" type="Camera2D" parent="." node_paths=PackedStringArray("player")]
+position = Vector2(90, 160)
+script = ExtResource("3_h2yge")
+player = NodePath("../Player")
+
+[node name="SpringPlatform" parent="." instance=ExtResource("4_1bvp3")]
+position = Vector2(115, 175)
+
+[node name="FragilePlatform" parent="." instance=ExtResource("5_lquwl")]
+position = Vector2(116, 85)
+
+[node name="MovingPlatform" parent="." instance=ExtResource("6_7mycd")]
+position = Vector2(58, 28)
+
+[node name="SpikesPlatform" parent="." instance=ExtResource("7_272bh")]
+position = Vector2(118, -24)
