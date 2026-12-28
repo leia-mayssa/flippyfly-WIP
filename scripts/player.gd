@@ -4,17 +4,17 @@ extends CharacterBody2D
 @export var side_speed: float = 150.0
 @export var max_fall_speed: float = 400.0
 
-@export var player_half_width: float = 10.0
+@export var player_half_width: float = 16.0
 
 # normal bounce
-@export var n_height: float = 100.0
+@export var n_height: float = 160.0
 @export var n_time_up: float = 0.25
 var n_vel: float # vel
 var n_acc: float # acc
 
 # high bounce
-@export var h_height: float = 200.0
-@export var h_time_up: float = 0.25
+@export var h_height: float = 480.0
+@export var h_time_up: float = 0.50
 var h_vel: float # vel
 var h_acc: float # acc
 
@@ -57,27 +57,36 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	#print("velocity: ", velocity, " position: ", position)
 	
+	if velocity.y >= 0:
+		_check_for_bounce()
+	
 	# wrapping behaviour
 	if global_position.x < -player_half_width:
 		global_position.x = 180 + player_half_width
 	elif global_position.x > 180 + player_half_width:
 		global_position.x = -player_half_width
 
-func _on_area_2d_body_entered(body: Node2D) -> void:
-	if velocity.y < 0:
-		return
-		
-	# basic, fragile and moving platform
-	if body.is_in_group("normal_bounce"):
-		velocity.y = n_vel
-		curr_acc = n_acc
-		if body.is_in_group("fragile"):
-			print("fragile!")
-			body.start_break_timer()
-	# spring platform
-	elif body.is_in_group("high_bounce"):
-		velocity.y = h_vel
-		curr_acc = h_acc
-	# spikes platform
-	elif body.is_in_group("kill"):
-		is_dead = true
+func _check_for_bounce() -> void:
+	for body in $Area2D.get_overlapping_bodies():
+		# spikes platform
+		if body.is_in_group("kill"):
+			is_dead = true
+			return
+		# basic, fragile and moving platform
+		elif body.is_in_group("normal_bounce"):
+			_apply_bounce(n_vel, n_acc)
+			if body.is_in_group("fragile"):
+				print("fragile!")
+				body.start_break_timer()
+			return
+		# spring platform
+		elif body.is_in_group("high_bounce"):
+			_apply_bounce(h_vel, h_acc)
+			return
+
+func _apply_bounce(vel: float, acc: float) -> void:
+	velocity.y = vel
+	curr_acc = acc
+	
+func launch() -> void:
+	_apply_bounce(h_vel, h_acc)

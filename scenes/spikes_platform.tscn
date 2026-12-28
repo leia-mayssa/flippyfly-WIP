@@ -1,19 +1,20 @@
 [gd_scene load_steps=2 format=3 uid="uid://vnilnta18ho3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qvo8n"]
-size = Vector2(40, 10)
+size = Vector2(20, 8)
 
 [node name="SpikesPlatform" type="Node2D"]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." groups=["kill"]]
+collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
 shape = SubResource("RectangleShape2D_qvo8n")
 one_way_collision = true
 
 [node name="ColorRect" type="ColorRect" parent="StaticBody2D"]
-offset_left = -20.0
-offset_top = -5.0
-offset_right = 20.0
-offset_bottom = 5.0
+offset_left = -10.0
+offset_top = -4.0
+offset_right = 10.0
+offset_bottom = 4.0
 color = Color(1, 0, 0, 1)

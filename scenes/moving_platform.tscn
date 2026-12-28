@@ -3,11 +3,12 @@
 [ext_resource type="Script" uid="uid://iy0t88vbx3ko" path="res://scripts/moving_platform.gd" id="1_ms375"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qvo8n"]
-size = Vector2(40, 10)
+size = Vector2(20, 4)
 
 [node name="MovingPlatform" type="Node2D"]
 
 [node name="AnimatableBody2D" type="AnimatableBody2D" parent="." groups=["normal_bounce"]]
+collision_layer = 2
 script = ExtResource("1_ms375")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D"]
@@ -15,8 +16,8 @@ shape = SubResource("RectangleShape2D_qvo8n")
 one_way_collision = true
 
 [node name="ColorRect" type="ColorRect" parent="AnimatableBody2D"]
-offset_left = -20.0
-offset_top = -5.0
-offset_right = 20.0
-offset_bottom = 5.0
+offset_left = -10.0
+offset_top = -2.0
+offset_right = 10.0
+offset_bottom = 2.0
 color = Color(0.40784314, 1, 0.41960785, 1)
