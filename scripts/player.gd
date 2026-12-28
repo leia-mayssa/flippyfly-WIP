@@ -62,8 +62,8 @@ func _physics_process(delta: float) -> void:
 	
 	# wrapping behaviour
 	if global_position.x < -player_half_width:
-		global_position.x = 180 + player_half_width
-	elif global_position.x > 180 + player_half_width:
+		global_position.x = global.SCREEN_WIDTH + player_half_width
+	elif global_position.x > global.SCREEN_WIDTH + player_half_width:
 		global_position.x = -player_half_width
 
 func _check_for_bounce() -> void:
@@ -90,3 +90,6 @@ func _apply_bounce(vel: float, acc: float) -> void:
 	
 func launch() -> void:
 	_apply_bounce(h_vel, h_acc)
+	
+func die() -> void:
+	is_dead = false

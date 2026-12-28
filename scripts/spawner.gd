@@ -21,10 +21,10 @@ func _process(delta: float) -> void:
 		
 	# despawn platforms when out of camera
 	for platform in get_children():
-		if platform.global_position.y > camera.global_position.y + 160:
+		if platform.global_position.y > camera.global_position.y + (global.SCREEN_HEIGHT / 2.0):
 			platform.queue_free()
 
-func start  () -> void:
+func start() -> void:
 	if is_active:
 		return
 	is_active = true
@@ -35,9 +35,12 @@ func spawn_platform() -> void:
 	var new_platform = chosen_platform.instantiate()
 	
 	var platform_half_width = 10.0
-	var x_pos = randf_range(global.MARGIN + platform_half_width, 180 - global.MARGIN - platform_half_width)
+	var x_pos = randf_range(global.MARGIN + platform_half_width, global.SCREEN_WIDTH - global.MARGIN - platform_half_width)
 	
 	last_platform_y -= spacing
 	new_platform.position = Vector2(x_pos, last_platform_y)
 	
 	add_child(new_platform)
+	
+func stop() -> void:
+	is_active = false
