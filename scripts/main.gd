@@ -1,11 +1,13 @@
 extends Node2D
 
 const GAME_OVER_SCENE = preload("res://scenes/game_over.tscn")
+const NEW_BEST_SCENE = preload("res://scenes/new_best.tscn")
 const DEATH_MARGIN: float = 32.0
 
 @onready var player = $Player
 @onready var spawner = $Spawner
 @onready var camera = $Camera2D
+@onready var hud = $UI/HUD
 
 var game_started: bool = false
 var game_is_over: bool = false
@@ -13,6 +15,9 @@ var game_is_over: bool = false
 # score is camera's displacement
 var score: int
 var offset: float
+
+func _ready() -> void:
+	hud.set_scores(score, global.best)
 	
 func _process(_delta: float) -> void:
 	if not game_started:
@@ -24,6 +29,7 @@ func _process(_delta: float) -> void:
 		return
 	
 	score = int((offset - camera.global_position.y) / 10.0)
+	hud.set_scores(score, global.best)
 	
 	# player hits spike
 	if player.is_dead:
@@ -49,12 +55,17 @@ func game_over() -> void:
 	game_is_over = true
 	player.die()
 	spawner.stop()
-	print(score)
 	
-	var game_over_screen = GAME_OVER_SCENE.instantiate()
-	add_child(game_over_screen)
+	var end_screen
+	if score > global.best:
+		global.best = score
+		global.save_best()
+		end_screen = NEW_BEST_SCENE.instantiate()
+	else:
+		end_screen = GAME_OVER_SCENE.instantiate()
+	add_child(end_screen)
 	
-	game_over_screen.restart_requested.connect(restart_game)
+	end_screen.restart_requested.connect(restart_game)
 	
 func restart_game() -> void:
 	get_tree().reload_current_scene()
