@@ -1,7 +1,9 @@
-[gd_scene load_steps=2 format=3 uid="uid://vnilnta18ho3"]
+[gd_scene load_steps=3 format=3 uid="uid://vnilnta18ho3"]
+
+[ext_resource type="Texture2D" uid="uid://cop3wxxp8u538" path="res://assets/spikes_platform.png" id="1_3vdq3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qvo8n"]
-size = Vector2(20, 8)
+size = Vector2(16, 6)
 
 [node name="SpikesPlatform" type="Node2D"]
 
@@ -12,9 +14,5 @@ collision_layer = 2
 shape = SubResource("RectangleShape2D_qvo8n")
 one_way_collision = true
 
-[node name="ColorRect" type="ColorRect" parent="StaticBody2D"]
-offset_left = -10.0
-offset_top = -4.0
-offset_right = 10.0
-offset_bottom = 4.0
-color = Color(1, 0, 0, 1)
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D"]
+texture = ExtResource("1_3vdq3")

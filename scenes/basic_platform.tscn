@@ -1,7 +1,9 @@
-[gd_scene load_steps=2 format=3 uid="uid://1kbg5m7fe82k"]
+[gd_scene load_steps=3 format=3 uid="uid://1kbg5m7fe82k"]
+
+[ext_resource type="Texture2D" uid="uid://dq4k2gj8m6b62" path="res://assets/basic_platform.png" id="1_oexo1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qvo8n"]
-size = Vector2(20, 4)
+size = Vector2(16, 4)
 
 [node name="BasicPlatform" type="Node2D"]
 
@@ -12,8 +14,5 @@ collision_layer = 2
 shape = SubResource("RectangleShape2D_qvo8n")
 one_way_collision = true
 
-[node name="ColorRect" type="ColorRect" parent="StaticBody2D"]
-offset_left = -10.0
-offset_top = -2.0
-offset_right = 10.0
-offset_bottom = 2.0
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D"]
+texture = ExtResource("1_oexo1")

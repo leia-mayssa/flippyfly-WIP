@@ -1,5 +1,10 @@
 extends CharacterBody2D
 
+const LOOK_LEFT_TEXTURE = preload("res://assets/flippy_look_left.png")
+const LOOK_RIGHT_TEXTURE = preload("res://assets/flippy_look_right.png")
+
+@onready var sprite: Sprite2D = $Sprite2D
+
 @export var gravity: float = 400.0
 @export var side_speed: float = 150.0
 @export var max_fall_speed: float = 300.0
@@ -55,8 +60,13 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("ui_left", "ui_right")
 	velocity.x = direction * side_speed
 	
+	# eye movement depending on direction
+	if direction < 0:
+		sprite.texture = LOOK_LEFT_TEXTURE
+	elif direction > 0:
+		sprite.texture = LOOK_RIGHT_TEXTURE
+	
 	move_and_slide()
-	#print("velocity: ", velocity, " position: ", position)
 	
 	if velocity.y >= 0:
 		_check_for_bounce()
