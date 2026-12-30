@@ -1,20 +1,21 @@
 extends CharacterBody2D
 
-@export var gravity: float = 800.0
+@export var gravity: float = 400.0
 @export var side_speed: float = 150.0
-@export var max_fall_speed: float = 400.0
+@export var max_fall_speed: float = 300.0
 
 @export var player_half_width: float = 16.0
 
 # normal bounce
-@export var n_height: float = 160.0
-@export var n_time_up: float = 0.25
+@export var n_height: float = 200.0
+@export var n_time_up: float = 0.50
 var n_vel: float # vel
 var n_acc: float # acc
 
 # high bounce
-@export var h_height: float = 480.0
-@export var h_time_up: float = 0.50
+@export var h_height: float = 800.0
+@export var h_time_up: float = 1.0
+
 var h_vel: float # vel
 var h_acc: float # acc
 
@@ -70,7 +71,7 @@ func _check_for_bounce() -> void:
 	for body in $Area2D.get_overlapping_bodies():
 		# spikes platform
 		if body.is_in_group("kill"):
-			is_dead = true
+			die()
 			return
 		# basic, fragile and moving platform
 		elif body.is_in_group("normal_bounce"):
@@ -92,4 +93,5 @@ func launch() -> void:
 	_apply_bounce(h_vel, h_acc)
 	
 func die() -> void:
-	is_dead = false
+	is_dead = true
+	velocity = Vector2.ZERO

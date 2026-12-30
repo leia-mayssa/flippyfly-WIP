@@ -1,9 +1,15 @@
 extends Node2D
 
+const SPIKE_INDEX := 4
+var prev_index := -1
+
+var rng = RandomNumberGenerator.new()
+
 @export var player: CharacterBody2D
 @export var camera: Camera2D
 @export var platform_scenes: Array[PackedScene]
-@export var spacing: float = 50.0
+@export var platform_weights: PackedFloat32Array
+@export var spacing: float = 70.0
 
 var is_active: bool = false
 var last_platform_y: float = 0.0
@@ -31,7 +37,15 @@ func start() -> void:
 	spawn_platform()
 
 func spawn_platform() -> void:
-	var chosen_platform = platform_scenes[randi() % platform_scenes.size()]
+	var chosen_index = rng.rand_weighted(platform_weights)
+	
+	# ensure spikes are never consecutive
+	while prev_index == SPIKE_INDEX and chosen_index == SPIKE_INDEX:
+		chosen_index = rng.rand_weighted(platform_weights)
+		
+	prev_index = chosen_index
+	
+	var chosen_platform = platform_scenes[chosen_index]
 	var new_platform = chosen_platform.instantiate()
 	
 	var platform_half_width = 10.0
